@@ -1,0 +1,1825 @@
+﻿    id: 'ep04-functions',
+    number: 4,
+    title: 'Building Reusable Agent Actions',
+    tagline: 'Wrap logic into callable, reusable tools.',
+    concepts: ['functions', 'def', 'parameters', 'arguments', 'return', 'reusability'],
+    starterCode: `# Episode 4: Functions as Reusable Tools
+
+def create_search_request(query):
+    request = f"Search: {query}"
+    return request
+
+result = create_search_request("Python agents")
+print(result)
+
+result2 = create_search_request("machine learning")
+print(result2)
+`,
+    lessonBlocks: [
+      text(`## What Is a Function?
+
+A **function** is a reusable block of code that performs one task. You give it a name, define what it does once,
+and then call it many times.
+
+Without functions, you'd repeat code everywhere. With functions, you write code once and reuse it.`),
+
+      callout('concept', `A **function** is a named block of code that performs a task.
+You define it once with \`def\`, then call it many times by name.`),
+
+      text(`## Why Do Agents Need Functions?
+
+Imagine an agent needs to format user messages the same way 50 times. Without functions, you'd copy-paste the code 50 times.
+
+With functions:
+- Write the code once
+- Call it 50 times
+- Change it in one place if you need to fix it
+- Code stays clean and readable
+
+In agentic systems, functions represent agent actions: "search the web", "format a response", "validate user input".`),
+
+      text(`## Basic Syntax: Defining a Function
+
+\`\`\`python
+def say_hello():
+    print("Hello")
+\`\`\`
+
+Three parts:
+1. \`def\` â€” the keyword that starts a function definition
+2. \`say_hello\` â€” the function name (you choose it)
+3. \`():`` â€” parentheses (we'll explain these soon)
+4. \`print("Hello")\` â€” the function body (the code that runs when called)
+
+Notice: colon \`:\` and indentation.`),
+
+      code(`def say_hello():
+    print("Hello")
+
+# Call the function
+say_hello()
+
+# Output: Hello`),
+
+      text(`Line 1-2: Define the function (but don't run it yet).
+Line 5: Call the function by name. Python runs the code inside.`),
+
+      text(`## Parameters: Functions That Take Input
+
+Functions can take input. These inputs are called **parameters**:
+
+\`\`\`python
+def greet(name):
+    print(f"Hello, {name}")
+\`\`\`
+
+The \`name\` inside the parentheses is a parameter. When you call the function, you pass a value (called an argument):
+
+\`\`\`python
+greet("Alice")      # argument: "Alice"
+greet("Bob")        # argument: "Bob"
+\`\`\`
+
+Output:
+\`\`\`
+Hello, Alice
+Hello, Bob
+\`\`\`
+
+Each time you call the function, Python uses the argument you passed as the parameter value.`),
+
+      text(`## return Statement: Functions That Produce Output
+
+Functions can also *return* values â€” produce output instead of just printing:
+
+\`\`\`python
+def create_search_request(query):
+    request = f"Search: {query}"
+    return request
+
+result = create_search_request("Python")
+print(result)
+\`\`\`
+
+Output:
+\`\`\`
+Search: Python
+\`\`\`
+
+What happened?
+1. Call \`create_search_request("Python")\`
+2. Inside the function, create a string: \`f"Search: Python"\`
+3. \`return\` that string (the function sends it back)
+4. Python assigns the returned value to \`result\`
+5. Print \`result\`
+
+The difference:
+- \`print()\` displays text on screen
+- \`return\` sends a value back to the caller`),
+
+      callout('tip', `Don't confuse \`print()\` and \`return\`.
+\`print()\` displays text but doesn't send anything back to the caller.
+\`return\` sends a value back. Use \`return\` in functions.`),
+
+      code(`# Function with return
+def format_agent_message(name, status):
+    message = f"Agent {name} is {status}"
+    return message
+
+msg1 = format_agent_message("Aria", "active")
+msg2 = format_agent_message("Zara", "idle")
+
+print(msg1)
+print(msg2)
+
+# Output:
+# Agent Aria is active
+# Agent Zara is idle`),
+
+      text(`## Calling Functions Multiple Times
+
+The whole point of functions is reuse. Define once, call many times:
+
+\`\`\`python
+def format_prompt(user_name, task):
+    return f"Hello {user_name}, please {task}"
+
+# Call it three times
+prompt1 = format_prompt("Alice", "explain recursion")
+prompt2 = format_prompt("Bob", "write a function")
+prompt3 = format_prompt("Carol", "debug this code")
+
+print(prompt1)
+print(prompt2)
+print(prompt3)
+\`\`\`
+
+Output:
+\`\`\`
+Hello Alice, please explain recursion
+Hello Bob, please write a function
+Hello Carol, please debug this code
+\`\`\`
+
+You wrote the logic once. You used it three times. If you need to change the format, change it in one place.`),
+
+      text(`## Realistic Agentic Function: Logging
+
+\`\`\`python
+def log_request(agent_name, user_message, timestamp):
+    entry = f"[{timestamp}] Agent: {agent_name}, User: {user_message}"
+    return entry
+
+log1 = log_request("SearchBot", "Find Python tutorials", "2024-01-15 10:30")
+log2 = log_request("CodeBot", "Debug my function", "2024-01-15 10:31")
+
+print(log1)
+print(log2)
+\`\`\`
+
+Output:
+\`\`\`
+[2024-01-15 10:30] Agent: SearchBot, User: Find Python tutorials
+[2024-01-15 10:31] Agent: CodeBot, User: Debug my function
+\`\`\`
+
+This is a realistic agent tool: format log entries consistently.`),
+
+      text(`## Realistic Agentic Function: Validation
+
+\`\`\`python
+def validate_agent_config(temperature, max_retries):
+    if temperature < 0 or temperature > 1:
+        return "Temperature must be between 0 and 1"
+    if max_retries < 0 or max_retries > 10:
+        return "Max retries must be between 0 and 10"
+    return "Configuration valid"
+
+result1 = validate_agent_config(0.7, 3)
+result2 = validate_agent_config(1.5, 5)
+
+print(result1)
+print(result2)
+\`\`\`
+
+Output:
+\`\`\`
+Configuration valid
+Temperature must be between 0 and 1
+\`\`\`
+
+Agents use functions to validate inputs before processing.`),
+
+      text(`## Mental Model: Functions as Blueprints
+
+Think of a function as a recipe card:
+
+The recipe:
+\`\`\`python
+def make_coffee(coffee_type, sugar):
+    drink = f"Coffee: {coffee_type} with {sugar} sugar"
+    return drink
+\`\`\`
+
+Each time you use the recipe (call the function), you supply different ingredients (arguments):
+
+\`\`\`python
+make_coffee("espresso", "2 cups")    # one espresso with 2 cups sugar
+make_coffee("latte", "1 cup")        # one latte with 1 cup sugar
+\`\`\`
+
+You write the recipe once. You make different drinks by changing the ingredients. In agent terms, you write the function once,
+call it with different inputs, and get different outputs.`),
+    ],
+    whiteboard: {
+      type: 'function-flow',
+      title: 'Function Call & Return Flow',
+      function: 'def format_prompt(user_name, task)',
+      examples: [
+        {
+          call: 'format_prompt("Alice", "explain recursion")',
+          parameters: { user_name: '"Alice"', task: '"explain recursion"' },
+          return: '"Hello Alice, please explain recursion"',
+        },
+        {
+          call: 'format_prompt("Bob", "write a function")',
+          parameters: { user_name: '"Bob"', task: '"write a function"' },
+          return: '"Hello Bob, please write a function"',
+        },
+      ],
+    },
+    challenge: {
+      instructions: `Create a reusable function for agent action.
+
+Define a function called \`format_tool_output\` that takes two parameters:
+1. \`tool_name\` â€” the name of the tool (string)
+2. \`result\` â€” the result from the tool (string)
+
+The function should:
+- Create a string in the format: \`"[ToolName] Result: ..."\`
+- Return that string
+
+Then call the function twice with different inputs:
+1. \`format_tool_output("WebSearch", "Found 5 results")\`
+2. \`format_tool_output("Calculator", "42")\`
+
+And print both results.
+
+Expected output:
+\`\`\`
+[WebSearch] Result: Found 5 results
+[Calculator] Result: 42
+\`\`\``,
+      starterCode: `# Define your function here
+def format_tool_output(tool_name, result):
+    # Build the output string
+    # Return it
+
+# Call it twice and print the results
+
+`,
+      validate: (output) => {
+        return output.includes('WebSearch') && output.includes('Found 5 results') &&
+               output.includes('Calculator') && output.includes('42');
+      },
+      hint: 'Define the function with def, use f-string to format the output, return the string, then call it twice.',
+    },
+  },
+
+  // â”€â”€ Episode 5 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  {
+    id: 'ep05-parameters-and-outputs',
+    number: 5,
+    title: 'Designing Tool Inputs and Outputs',
+    tagline: 'Shape what your tools accept and produce.',
+    concepts: ['multiple parameters', 'keyword arguments', 'default values', 'function design', 'tool interface'],
+    starterCode: `# Episode 5: Tool Parameters & Defaults
+
+def search(query, source="web", limit=10):
+    result = f"Query: {query}, Source: {source}, Limit: {limit}"
+    return result
+
+# Call with all arguments
+print(search("Python agents", "documentation", 20))
+
+# Call with defaults
+print(search("machine learning"))
+
+# Call with keyword arguments
+print(search(query="AI", limit=5))
+`,
+    lessonBlocks: [
+      text(`## What Are Good Tool Inputs and Outputs?
+
+A tool is only useful if it clearly defines:
+- What it accepts (parameters)
+- What it returns (output)
+
+Good tools have:
+- Clear, specific inputs (not vague)
+- Meaningful output (not random)
+- Sensible defaults (so you don't have to specify everything)
+
+Bad tools are confusing. Good tools are easy to use correctly.`),
+
+      callout('concept', `A well-designed tool has clear inputs (parameters),
+produces predictable outputs (returns), and works intuitively.`),
+
+      text(`## Multiple Parameters
+
+Functions can take multiple parameters:
+
+\`\`\`python
+def search(query, source):
+    result = f"Search '{query}' in {source}"
+    return result
+
+print(search("Python", "web"))
+print(search("AI", "documentation"))
+\`\`\`
+
+Output:
+\`\`\`
+Search 'Python' in web
+Search 'AI' in documentation
+\`\`\`
+
+Each parameter is a separate input. Python matches arguments to parameters by position (first arg â†’ first param, etc.).`),
+
+      text(`## Keyword Arguments
+
+Instead of relying on position, you can name arguments explicitly:
+
+\`\`\`python
+def send_message(recipient, message, priority):
+    return f"To {recipient}: {message} [Priority: {priority}]"
+
+# Positional: must be in order
+print(send_message("Alice", "Hello", "high"))
+
+# Keyword: order doesn't matter
+print(send_message(priority="low", message="Hi", recipient="Bob"))
+
+# Mix both
+print(send_message("Carol", priority="medium", message="Hey"))
+\`\`\`
+
+Output:
+\`\`\`
+To Alice: Hello [Priority: high]
+To Bob: Hi [Priority: low]
+To Carol: Hey [Priority: medium]
+\`\`\`
+
+Keyword arguments are more readable and flexible. As tools get more complex, use them.`),
+
+      text(`## Default Values
+
+What if some parameters are usually the same? Give them defaults:
+
+\`\`\`python
+def search(query, source="web", limit=10):
+    return f"Query: {query}, Source: {source}, Limit: {limit}"
+
+# Use all defaults
+print(search("Python"))
+
+# Override defaults
+print(search("AI", source="documentation", limit=20))
+\`\`\`
+
+Output:
+\`\`\`
+Query: Python, Source: web, Limit: 10
+Query: AI, Source: documentation, Limit: 20
+\`\`\`
+
+When you call \`search("Python")\`, Python fills in \`source="web"\` and \`limit=10\` automatically.
+You override them only when needed.`),
+
+      callout('tip', `Parameters with defaults must come after parameters without defaults.
+
+\`\`\`python
+# âœ“ Correct
+def search(query, source="web"):  # required param, then optional params
+
+# âœ— Wrong
+def search(source="web", query):  # optional params can't come before required
+\`\`\``),
+
+      text(`## Real Agent Tool Design
+
+\`\`\`python
+def send_agent_request(query, model="gpt-4o", temperature=0.7, max_tokens=2048):
+    config = f"Model: {model}, Temp: {temperature}, MaxTokens: {max_tokens}"
+    request = f"Query: {query} | {config}"
+    return request
+
+# Simple call with defaults
+print(send_agent_request("Explain recursion"))
+
+# Override temperature for more creativity
+print(send_agent_request("Write a poem", temperature=0.9))
+
+# Override model for faster response
+print(send_agent_request("Simple math", model="gpt-3.5-turbo", max_tokens=100))
+\`\`\`
+
+Output:
+\`\`\`
+Query: Explain recursion | Model: gpt-4o, Temp: 0.7, MaxTokens: 2048
+Query: Write a poem | Model: gpt-4o, Temp: 0.9, MaxTokens: 2048
+Query: Simple math | Model: gpt-3.5-turbo, Temp: 0.7, MaxTokens: 100
+\`\`\`
+
+This is a realistic tool design: one required parameter (the query) and optional parameters with sensible defaults.`),
+
+      text(`## Designing Return Values
+
+Functions should return meaningful data:
+
+\`\`\`python
+def validate_and_format_message(user_message, max_length=500):
+    if len(user_message) > max_length:
+        return "Error: Message too long"
+    
+    cleaned = user_message.strip().lower()
+    return cleaned
+
+# Valid message
+result1 = validate_and_format_message("Hello, World!")
+print(result1)
+
+# Too long
+result2 = validate_and_format_message("x" * 600)
+print(result2)
+\`\`\`
+
+Output:
+\`\`\`
+hello, world!
+Error: Message too long
+\`\`\`
+
+A good return value tells you if the operation succeeded and what the result is.`),
+
+      code(`# Tool for processing agent responses
+def process_agent_response(response, include_metadata=False):
+    if not response:
+        return "Empty response"
+    
+    cleaned = response.strip()
+    
+    if include_metadata:
+        metadata = f"[Processed at 2024-01-15] {cleaned}"
+        return metadata
+    
+    return cleaned
+
+# Without metadata
+print(process_agent_response("  Agent response  "))
+
+# With metadata
+print(process_agent_response("  Agent response  ", include_metadata=True))
+
+# Empty response
+print(process_agent_response(""))
+
+# Output:
+# Agent response
+# [Processed at 2024-01-15] Agent response
+# Empty response`),
+
+      text(`## Mental Model: Tools as APIs
+
+Think of a function as an API (Application Programming Interface):
+
+The API:
+\`\`\`
+search(query, source="web", limit=10) â†’ returns result string
+\`\`\`
+
+Users of the API don't care how it works inside. They just know:
+- What inputs it takes (query is required, source and limit are optional)
+- What it returns (a result string)
+- What defaults are used
+
+A well-designed tool is like a well-designed API: easy to understand, predictable, and hard to use wrong.`),
+    ],
+    whiteboard: {
+      type: 'function-signature',
+      title: 'Tool Parameter Design',
+      signature: 'def search(query, source="web", limit=10)',
+      parameters: [
+        { name: 'query', required: true, description: 'Search term', type: 'str' },
+        { name: 'source', required: false, default: '"web"', description: 'Where to search', type: 'str' },
+        { name: 'limit', required: false, default: '10', description: 'Max results', type: 'int' },
+      ],
+    },
+    challenge: {
+      instructions: `Design a tool function with sensible parameters and defaults.
+
+Create a function called \`log_tool_call\` that accepts:
+1. \`tool_name\` â€” required (the tool being called)
+2. \`status\` â€” optional, default to \`"pending"\` (the status)
+3. \`timestamp\` â€” optional, default to \`"now"\` (when it was called)
+
+The function should:
+- Format a log entry combining all three values
+- Return the formatted string
+
+Then call the function three times:
+1. \`log_tool_call("WebSearch")\` â€” use all defaults
+2. \`log_tool_call("Calculator", status="success")\` â€” override status
+3. \`log_tool_call("APICall", timestamp="2024-01-15 10:30", status="failed")\` â€” override both
+
+Expected output includes all three calls with their respective parameters.`,
+      starterCode: `# Define the function with parameters and defaults
+def log_tool_call(tool_name, status="pending", timestamp="now"):
+    # Build and return the log entry
+
+# Call it three times
+
+`,
+      validate: (output) => {
+        return output.includes('WebSearch') && output.includes('pending') &&
+               output.includes('Calculator') && output.includes('success') &&
+               output.includes('APICall') && output.includes('failed');
+      },
+      hint: 'Use default parameters with = sign. Call with positional args for some, keyword args for others.',
+    },
+  },
+
+  // â”€â”€ Episode 6 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  {
+    id: 'ep06-loops-and-retry',
+    number: 6,
+    title: 'Making Agents Repeat and Retry',
+    tagline: 'Repeat actions â€” the engine behind retries.',
+    concepts: ['for loops', 'range', 'while loops', 'break', 'continue', 'retry logic'],
+    starterCode: `# Episode 6: Loops & Retry Logic
+
+# Retry loop: try 3 times
+max_attempts = 3
+for attempt in range(1, max_attempts + 1):
+    print(f"Attempt {attempt}")
+
+print("All attempts completed")
+
+# Simulated retry with success condition
+for attempt in range(1, 4):
+    print(f"Try {attempt}...")
+    if attempt == 2:
+        print("Success!")
+        break
+    print("Failed, retrying")
+`,
+    lessonBlocks: [
+      text(`## What Is a Loop?
+
+A **loop** is code that repeats. You write a block of code once, and Python executes it multiple times.
+
+Loops are essential for agents:
+- Retry failed requests
+- Process multiple items
+- Check conditions repeatedly
+- Build workflows that repeat`),
+
+      callout('concept', `A **loop** repeats a block of code multiple times.
+Python has two main types: \`for\` loops (fixed number) and \`while\` loops (until condition is false).`),
+
+      text(`## Why Do Agents Need Loops?
+
+Imagine an agent needs to retry a request 3 times if it fails. Without loops, you'd write the same code 3 times:
+
+\`\`\`python
+result = try_request()
+if not result:
+    result = try_request()
+if not result:
+    result = try_request()
+if not result:
+    result = try_request()
+\`\`\`
+
+With a loop, you write it once:
+
+\`\`\`python
+for attempt in range(3):
+    result = try_request()
+    if result:
+        break
+\`\`\`
+
+Much cleaner. Loops are the engine behind retry logic.`),
+
+      text(`## The for Loop With range()
+
+A \`for\` loop runs a fixed number of times:
+
+\`\`\`python
+for attempt in range(3):
+    print(attempt)
+\`\`\`
+
+Output:
+\`\`\`
+0
+1
+2
+\`\`\`
+
+What happened?
+1. \`for attempt in range(3):\` â€” Loop 3 times (0, 1, 2)
+2. \`attempt\` â€” Each time, the variable \`attempt\` gets the current value
+3. \`print(attempt)\` â€” Print it
+
+\`range(3)\` means "0, 1, 2" (3 numbers starting from 0).`),
+
+      text(`## Understanding range()
+
+\`range()\` generates a sequence of numbers:
+
+- \`range(3)\` â†’ 0, 1, 2 (three numbers)
+- \`range(1, 4)\` â†’ 1, 2, 3 (from 1 to 3)
+- \`range(0, 10, 2)\` â†’ 0, 2, 4, 6, 8 (from 0 to 9, every 2nd number)`),
+
+      code(`# Loop 1 to 3 (inclusive)
+for i in range(1, 4):
+    print(f"Attempt {i}")
+
+# Output:
+# Attempt 1
+# Attempt 2
+# Attempt 3`),
+
+      text(`## The break Statement
+
+Sometimes you want to exit a loop early. Use \`break\`:
+
+\`\`\`python
+for attempt in range(5):
+    print(f"Try {attempt}")
+    if attempt == 2:
+        print("Success!")
+        break
+    print("Failed, retrying")
+
+print("Done")
+\`\`\`
+
+Output:
+\`\`\`
+Try 0
+Failed, retrying
+Try 1
+Failed, retrying
+Try 2
+Success!
+Done
+\`\`\`
+
+When \`break\` executes, Python exits the loop immediately.`),
+
+      text(`## Simulating a Retry Workflow
+
+\`\`\`python
+def try_request():
+    # Simulate: succeed on 3rd attempt
+    global attempt_count
+    attempt_count += 1
+    return attempt_count >= 3
+
+# Retry up to 5 times
+attempt_count = 0
+for attempt in range(1, 6):
+    print(f"Attempt {attempt}...")
+    if try_request():
+        print("Success!")
+        break
+    print("Failed, will retry")
+
+print("Workflow complete")
+\`\`\`
+
+Output:
+\`\`\`
+Attempt 1...
+Failed, will retry
+Attempt 2...
+Failed, will retry
+Attempt 3...
+Success!
+Workflow complete
+\`\`\`
+
+This is a realistic agent retry pattern: try, fail, try again, succeed, exit.`),
+
+      text(`## The while Loop
+
+A \`while\` loop runs until a condition becomes false:
+
+\`\`\`python
+attempt = 1
+while attempt <= 3:
+    print(f"Attempt {attempt}")
+    attempt = attempt + 1
+
+print("Done")
+\`\`\`
+
+Output:
+\`\`\`
+Attempt 1
+Attempt 2
+Attempt 3
+Done
+\`\`\`
+
+The loop runs as long as \`attempt <= 3\` is true. When \`attempt\` becomes 4, the condition is false, and the loop exits.`),
+
+      text(`## while Loop With Retry Logic
+
+\`\`\`python
+attempt = 1
+max_attempts = 3
+success = False
+
+while attempt <= max_attempts and not success:
+    print(f"Attempting... (try {attempt})")
+    if attempt == 2:
+        success = True
+        print("Success!")
+    else:
+        print("Failed")
+    attempt = attempt + 1
+
+if success:
+    print("Request succeeded")
+else:
+    print("Request failed after all retries")
+\`\`\`
+
+Output:
+\`\`\`
+Attempting... (try 1)
+Failed
+Attempting... (try 2)
+Success!
+Request succeeded
+\`\`\`
+
+This is a full retry workflow: loop until success or max attempts.`),
+
+      text(`## Loop Variables: Keeping Track
+
+\`\`\`python
+for i in range(1, 4):
+    for j in range(1, 3):
+        print(f"i={i}, j={j}")
+\`\`\`
+
+Output:
+\`\`\`
+i=1, j=1
+i=1, j=2
+i=2, j=1
+i=2, j=2
+i=3, j=1
+i=3, j=2
+\`\`\`
+
+You can have loops inside loops. Each loop has its own variable. This is useful for agents processing batches of tasks.`),
+
+      code(`# Process multiple agent requests
+agents = ["SearchBot", "CodeBot", "MathBot"]
+requests = ["Find Python", "Debug", "Calculate 2+2"]
+
+for i in range(len(agents)):
+    agent = agents[i] if i < len(agents) else "General"
+    request = requests[i] if i < len(requests) else "Help"
+    print(f"{agent}: {request}")
+
+# Output:
+# SearchBot: Find Python
+# CodeBot: Debug
+# MathBot: Calculate 2+2`),
+
+      callout('tip', `\`for\` loops are best for a fixed number of iterations.
+\`while\` loops are best for "until a condition is met" scenarios.
+In agents, \`for\` + \`break\` (retry N times) is most common.`),
+
+      text(`## Mental Model: Loops as Repetition
+
+Think of a loop as a repeating instruction:
+
+**For loop:** "Do this 3 times"
+\`\`\`python
+for attempt in range(3):
+    make_request()
+\`\`\`
+The loop always runs exactly 3 times.
+
+**While loop:** "Do this until success or timeout"
+\`\`\`python
+while not success and timeout < 30:
+    make_request()
+\`\`\`
+The loop runs until one of the conditions is met.
+
+In agent retry logic, you usually want: "Try up to N times until success". That's a \`for\` loop with \`break\`.`),
+    ],
+    whiteboard: {
+      type: 'loop-flow',
+      title: 'Retry Loop Flow',
+      flowchart: `
+For attempt 1-3:
+  Try request
+  If success:
+    Break (exit loop)
+  Else:
+    Continue (next attempt)
+End
+      `,
+    },
+    challenge: {
+      instructions: `Build a three-attempt retry workflow.
+
+Create a loop that simulates three retry attempts. Use a \`for\` loop with \`range(1, 4)\` (attempts 1, 2, 3).
+
+For each attempt:
+1. Print \`"Attempt {attempt_number}..."\`
+2. Simulate success on the 2nd attempt:
+   - If \`attempt_number == 2\`, print \`"Success!"\` and break
+   - Otherwise, print \`"Failed, retrying"\`
+
+After the loop, print \`"Workflow complete"\`.
+
+Expected output:
+\`\`\`
+Attempt 1...
+Failed, retrying
+Attempt 2...
+Success!
+Workflow complete
+\`\`\``,
+      starterCode: `# Build a retry loop with 3 attempts
+
+# Use: for attempt in range(1, 4):
+
+# Print attempt number
+# Check if attempt == 2 and break if so
+# Print failure message otherwise
+
+# After the loop, print completion message
+
+`,
+      validate: (output) => {
+        return output.includes('Attempt 1') && output.includes('Attempt 2') &&
+               output.includes('Success!') && output.includes('Workflow complete') &&
+               !output.includes('Attempt 3');
+      },
+      hint: 'Use for attempt in range(1, 4), then if attempt == 2 with break statement.',
+    },
+  },
+
+  // â”€â”€ Episode 7 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  {
+    id: 'ep07-files',
+    number: 7,
+    title: 'Giving Agents Memory Through Files',
+    tagline: 'Persist agent state and load context from disk.',
+    concepts: ['files', 'open', 'read', 'write', 'modes', 'with statement', 'persistence'],
+    starterCode: `# Episode 7: Files & Agent Memory
+
+# Write agent notes
+with open("agent_notes.txt", "w") as file:
+    file.write("Task: Research Python agents\\n")
+    file.write("Status: In progress\\n")
+
+# Read them back
+with open("agent_notes.txt", "r") as file:
+    content = file.read()
+    print(content)
+
+# Append more notes
+with open("agent_notes.txt", "a") as file:
+    file.write("Progress: 50% complete\\n")
+`,
+    lessonBlocks: [
+      text(`## What Are Files?
+
+A **file** is data stored on disk. Unlike variables (which disappear when the program ends), files persist.
+
+Agents use files to:
+- Store conversation history
+- Keep notes and state
+- Load context from previous runs
+- Save outputs`),
+
+      callout('concept', `A **file** is persistent storage on disk.
+Python can read files (load data) and write files (save data).`),
+
+      text(`## Why Do Agents Need Files?
+
+A variable exists only while the program runs. If the program stops, the variable is gone.
+
+\`\`\`python
+# This disappears when the program ends
+agent_notes = "Important info"
+\`\`\`
+
+To save data across runs, you write it to a file:
+
+\`\`\`python
+# This persists even after the program ends
+with open("notes.txt", "w") as file:
+    file.write("Important info")
+\`\`\`
+
+Now the data is saved. The agent can read it next time.`),
+
+      text(`## Basic Syntax: Writing a File
+
+\`\`\`python
+with open("filename.txt", "w") as file:
+    file.write("Hello, world!")
+\`\`\`
+
+Breaking it down:
+- \`open("filename.txt", "w")\` â€” Open a file named "filename.txt" in write mode ("w")
+- \`as file\` â€” Call it "file" inside this block
+- \`with\` â€” Automatically close the file when done
+- \`file.write("Hello, world!")\` â€” Write text to the file
+
+The \`"w"\` mode means "write" (create new or overwrite existing).`),
+
+      code(`with open("message.txt", "w") as file:
+    file.write("Hello")
+
+# The file now exists on disk with the content "Hello"`),
+
+      text(`## Reading a File
+
+\`\`\`python
+with open("message.txt", "r") as file:
+    content = file.read()
+    print(content)
+\`\`\`
+
+Output:
+\`\`\`
+Hello
+\`\`\`
+
+- \`"r"\` mode means "read"
+- \`file.read()\` â€” Read the entire file as one string
+- The \`with\` statement closes the file automatically`),
+
+      text(`## File Modes
+
+Python has different modes for opening files:
+
+- \`"r"\` â€” Read (file must exist)
+- \`"w"\` â€” Write (create new or overwrite existing)
+- \`"a"\` â€” Append (add to the end of existing file)`),
+
+      code(`# Write new file
+with open("notes.txt", "w") as file:
+    file.write("Line 1\\n")
+    file.write("Line 2\\n")
+
+# Read it back
+with open("notes.txt", "r") as file:
+    content = file.read()
+    print(content)
+
+# Output:
+# Line 1
+# Line 2
+
+# Append more
+with open("notes.txt", "a") as file:
+    file.write("Line 3\\n")
+
+# Read again
+with open("notes.txt", "r") as file:
+    content = file.read()
+    print(content)
+
+# Output:
+# Line 1
+# Line 2
+# Line 3`),
+
+      text(`Notice: \`"w"\` mode overwrites. \`"a"\` mode appends (adds to the end).`),
+
+      text(`## Agent Memory Example: Conversation History
+
+\`\`\`python
+# Simulate agent saving a conversation
+user_message = "What is recursion?"
+agent_response = "Recursion is when a function calls itself..."
+
+with open("conversation.txt", "w") as file:
+    file.write(f"User: {user_message}\\n")
+    file.write(f"Agent: {agent_response}\\n")
+
+# Later, read the conversation back
+with open("conversation.txt", "r") as file:
+    history = file.read()
+    print("Conversation History:")
+    print(history)
+\`\`\`
+
+Output:
+\`\`\`
+Conversation History:
+User: What is recursion?
+Agent: Recursion is when a function calls itself...
+\`\`\`
+
+This is how agents maintain state: save to a file, read from the file later.`),
+
+      code(`# Agent session notes
+with open("session_log.txt", "w") as file:
+    file.write("Agent: ResearchBot\\n")
+    file.write("Session: 2024-01-15 10:00\\n")
+    file.write("Task: Analyze Python agents\\n")
+
+# Later, append new information
+with open("session_log.txt", "a") as file:
+    file.write("Status: In progress (50% complete)\\n")
+    file.write("Next: Write integration tests\\n")
+
+# Read the full log
+with open("session_log.txt", "r") as file:
+    log = file.read()
+    print(log)`),
+
+      text(`Output:
+\`\`\`
+Agent: ResearchBot
+Session: 2024-01-15 10:00
+Task: Analyze Python agents
+Status: In progress (50% complete)
+Next: Write integration tests
+\`\`\``),
+
+      text(`## The with Statement: Why It Matters
+
+Always use \`with\` when opening files:
+
+\`\`\`python
+# âœ“ Correct (using with)
+with open("file.txt", "r") as file:
+    content = file.read()
+# File is automatically closed
+
+# âœ— Not recommended (without with)
+file = open("file.txt", "r")
+content = file.read()
+file.close()  # easy to forget!
+\`\`\`
+
+The \`with\` statement ensures the file is closed, even if an error occurs. Use it always.`),
+
+      callout('tip', `Always use \`with open(...) as file:\` when working with files.
+It automatically closes the file when done. Don't forget!`),
+
+      text(`## Agent Persistence Workflow
+
+\`\`\`python
+def save_agent_state(agent_name, current_task, progress):
+    with open(f"{agent_name}_state.txt", "w") as file:
+        file.write(f"Agent: {agent_name}\\n")
+        file.write(f"Current Task: {current_task}\\n")
+        file.write(f"Progress: {progress}%\\n")
+
+def load_agent_state(agent_name):
+    with open(f"{agent_name}_state.txt", "r") as file:
+        state = file.read()
+    return state
+
+# Save state
+save_agent_state("ResearchBot", "Analyze documents", 75)
+
+# Load state later
+state = load_agent_state("ResearchBot")
+print("Loaded state:")
+print(state)
+\`\`\`
+
+Output:
+\`\`\`
+Loaded state:
+Agent: ResearchBot
+Current Task: Analyze documents
+Progress: 75%
+\`\`\`
+
+This is a realistic agent workflow: save state before stopping, load state when restarting.`),
+
+      text(`## Mental Model: Files as Memory
+
+Think of a file as the agent's memory:
+
+- **Variables** = short-term memory (exists only while program runs)
+- **Files** = long-term memory (persists across program runs)
+
+When an agent finishes a task, it writes what it learned to a file. Next time it runs, it reads the file and knows what happened before.
+
+This is how agents maintain continuity: they remember past conversations, previous decisions, and progress.`),
+    ],
+    whiteboard: {
+      type: 'file-persistence',
+      title: 'File Persistence Workflow',
+      workflow: [
+        { step: 1, action: 'Write to file', mode: '"w"', result: 'Data saved to disk' },
+        { step: 2, action: 'Program ends', mode: 'variable lost', result: 'File still exists' },
+        { step: 3, action: 'Program starts again', mode: 'read', result: 'Load from file' },
+        { step: 4, action: 'Append to file', mode: '"a"', result: 'Add new data' },
+      ],
+    },
+    challenge: {
+      instructions: `Create a file-based agent note system.
+
+1. Write to a file called \`"agent_memory.txt"\` with:
+   - \`"Agent Task: Process requests\\n"\`
+   - \`"Status: Active\\n"\`
+
+2. Read the file back and print its contents
+
+3. Append to the same file:
+   - \`"Requests processed: 5\\n"\`
+
+4. Read the file again and print its full contents
+
+Expected output (from the second read):
+\`\`\`
+Agent Task: Process requests
+Status: Active
+Requests processed: 5
+\`\`\``,
+      starterCode: `# Step 1: Write to file
+
+# Step 2: Read and print
+
+# Step 3: Append more
+
+# Step 4: Read and print again
+
+`,
+      validate: (output) => {
+        return output.includes('Agent Task') && output.includes('Status') &&
+               output.includes('Requests processed');
+      },
+      hint: 'Use mode "w" to write, mode "a" to append, mode "r" to read. Use file.write() and file.read().',
+    },
+  },
+
+  // â”€â”€ Episode 8 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  {
+    id: 'ep08-error-handling',
+    number: 8,
+    title: 'Making Agents Handle Failure Gracefully',
+    tagline: 'Catch failures gracefully â€” every agent needs this.',
+    concepts: ['try', 'except', 'exceptions', 'else', 'finally', 'error handling', 'graceful failure'],
+    starterCode: `# Episode 8: Error Handling
+
+# Safe division
+try:
+    result = 10 / 0
+except ZeroDivisionError:
+    result = 0
+    print("Can't divide by zero, using default")
+
+print(f"Result: {result}")
+
+# File error handling
+try:
+    with open("missing.txt", "r") as file:
+        content = file.read()
+except FileNotFoundError:
+    print("File not found, using default")
+    content = "Default content"
+`,
+    lessonBlocks: [
+      text(`## What Is Error Handling?
+
+When code encounters a problem, Python raises an **exception** (an error). Without error handling, the program crashes.
+
+Error handling lets you:
+- Catch errors
+- Prevent crashes
+- Provide fallbacks
+- Continue running gracefully`),
+
+      callout('concept', `**Error handling** uses \`try/except\` to catch errors and keep the program running.
+A \`try\` block contains risky code. An \`except\` block handles the error if it occurs.`),
+
+      text(`## Why Do Agents Need Error Handling?
+
+Agents often interact with external systems that can fail:
+- Network requests timeout
+- Files don't exist
+- Servers return errors
+- User input is invalid
+
+Without error handling, one failure crashes the entire agent. With error handling, the agent keeps running and reports the error gracefully.`),
+
+      text(`## Basic Syntax: try/except
+
+\`\`\`python
+try:
+    # Risky code here
+    result = 10 / 0
+except ZeroDivisionError:
+    # Handle the error
+    result = 0
+\`\`\`
+
+What happened?
+1. Python tries \`result = 10 / 0\`
+2. This raises a ZeroDivisionError (can't divide by zero)
+3. Python catches it and runs the \`except\` block
+4. \`result\` is set to 0
+5. Program continues (no crash)`),
+
+      code(`try:
+    num1 = 10
+    num2 = 0
+    result = num1 / num2
+except ZeroDivisionError:
+    print("Error: Can't divide by zero")
+    result = 0
+
+print(f"Result: {result}")
+
+# Output:
+# Error: Can't divide by zero
+# Result: 0`),
+
+      text(`## Multiple Exception Types
+
+Different errors can occur. Catch specific ones:
+
+\`\`\`python
+try:
+    value = int("not a number")
+except ValueError:
+    print("Error: That's not a number")
+\`\`\`
+
+Output:
+\`\`\`
+Error: That's not a number
+\`\`\`
+
+Common exceptions:
+- \`ValueError\` â€” Wrong type of value
+- \`ZeroDivisionError\` â€” Divide by zero
+- \`FileNotFoundError\` â€” File doesn't exist
+- \`IndexError\` â€” Index out of range (Episode 10)
+- \`KeyError\` â€” Key not found (Episode 10)`),
+
+      text(`## File Error Handling
+
+\`\`\`python
+try:
+    with open("config.txt", "r") as file:
+        config = file.read()
+except FileNotFoundError:
+    config = "default_config"
+    print("Config file not found, using defaults")
+
+print(f"Configuration: {config}")
+\`\`\`
+
+Output:
+\`\`\`
+Config file not found, using defaults
+Configuration: default_config
+\`\`\`
+
+Agents often need to load configuration files. With error handling, they use defaults if the file is missing.`),
+
+      code(`# Agent tool with error handling
+def load_agent_context(filename):
+    try:
+        with open(filename, "r") as file:
+            context = file.read()
+        return context
+    except FileNotFoundError:
+        return "No prior context available"
+
+context1 = load_agent_context("context.txt")
+context2 = load_agent_context("missing.txt")
+
+print("Context 1:", context1)
+print("Context 2:", context2)`),
+
+      text(`## The else Block
+
+You can add \`else\` to \`try/except\`. The \`else\` block runs if NO error occurred:
+
+\`\`\`python
+try:
+    value = int("42")
+except ValueError:
+    print("Error: Not a number")
+else:
+    print(f"Success! Value is {value}")
+\`\`\`
+
+Output:
+\`\`\`
+Success! Value is 42
+\`\`\`
+
+The \`else\` runs only if the \`try\` block succeeded.`),
+
+      text(`## The finally Block
+
+The \`finally\` block runs whether an error occurred or not:
+
+\`\`\`python
+try:
+    result = 10 / 2
+except ZeroDivisionError:
+    result = 0
+finally:
+    print("Operation complete")
+
+print(f"Result: {result}")
+\`\`\`
+
+Output:
+\`\`\`
+Operation complete
+Result: 5
+\`\`\`
+
+Use \`finally\` for cleanup: closing files, stopping timers, etc. (Though \`with\` handles file closing automatically.)
+This is useful for ensuring code always runs.`),
+
+      code(`# Complete error handling workflow
+def process_request(request_data):
+    try:
+        # Risky operation
+        if not request_data:
+            raise ValueError("Empty request")
+        
+        result = f"Processed: {request_data}"
+        print("Processing succeeded")
+        
+    except ValueError as error:
+        result = "Error: Invalid request"
+        print(f"Caught error: {error}")
+        
+    else:
+        print("No errors occurred")
+        
+    finally:
+        print("Cleanup complete")
+    
+    return result
+
+print(process_request("Valid request"))
+print(process_request(""))
+
+# Output:
+# Processing succeeded
+# No errors occurred
+# Cleanup complete
+# Processed: Valid request
+# Caught error: Empty request
+# Cleanup complete
+# Error: Invalid request`),
+
+      text(`## Graceful Failure in Agents
+
+\`\`\`python
+def call_tool(tool_name, retry_count=3):
+    for attempt in range(1, retry_count + 1):
+        try:
+            print(f"Calling {tool_name} (attempt {attempt})")
+            if attempt < 3:
+                raise Exception("Tool failed")
+            return f"{tool_name} succeeded"
+        except Exception as error:
+            print(f"Error: {error}")
+            if attempt == retry_count:
+                return f"{tool_name} failed after {retry_count} attempts"
+
+result = call_tool("WebSearch", retry_count=3)
+print(f"Final result: {result}")
+
+# Output:
+# Calling WebSearch (attempt 1)
+# Error: Tool failed
+# Calling WebSearch (attempt 2)
+# Error: Tool failed
+# Calling WebSearch (attempt 3)
+# Final result: WebSearch succeeded
+\`\`\`
+
+This combines retry logic (from Episode 6) with error handling: try, catch, retry, eventually succeed or fail gracefully.`),
+
+      text(`## Mental Model: Safety Nets
+
+Think of \`try/except\` as a safety net:
+
+\`\`\`
+Risky Code (without safety net):
+  â†’ Error â†’ Crash (program stops)
+
+Risky Code (with safety net):
+  â†’ Error â†’ Caught â†’ Handle gracefully â†’ Continue
+\`\`\`
+
+The safety net catches errors and lets the program keep running. Instead of crashing, the agent reports the error and uses a fallback or retry strategy.`),
+    ],
+    whiteboard: {
+      type: 'error-flow',
+      title: 'Error Handling Flow',
+      flowchart: [
+        { step: 'try', action: 'Run risky code', outcome: 'Success or Error' },
+        { step: 'if error', action: 'except block runs', outcome: 'Handle error' },
+        { step: 'if success', action: 'else block runs (optional)', outcome: 'Continue normally' },
+        { step: 'always', action: 'finally block runs (optional)', outcome: 'Cleanup' },
+      ],
+    },
+    challenge: {
+      instructions: `Create a safe tool with error handling.
+
+Write a function called \`safe_divide\` that:
+1. Takes two parameters: \`numerator\` and \`denominator\`
+2. Inside a \`try\` block: divide them and store result
+3. In an \`except ZeroDivisionError\` block: set result to \`"Cannot divide by zero"\`
+4. In an \`else\` block (if no error): set result to \`f"Result: {result}"\`
+5. Return the result
+
+Then call the function twice:
+1. \`safe_divide(10, 2)\` â€” should succeed
+2. \`safe_divide(10, 0)\` â€” should catch the error
+
+Print both results.
+
+Expected output:
+\`\`\`
+Result: 5.0
+Cannot divide by zero
+\`\`\``,
+      starterCode: `def safe_divide(numerator, denominator):
+    try:
+        # Divide and store result
+        
+    except ZeroDivisionError:
+        # Handle division by zero
+        
+    else:
+        # If no error, format the result
+        
+    # Return the result
+
+# Call the function twice
+
+# Print the results
+
+`,
+      validate: (output) => {
+        return output.includes('5') && output.includes('Cannot divide by zero');
+      },
+      hint: 'Use try with division operation, except ZeroDivisionError with error message, else to format success result.',
+    },
+  },
+
+  // â”€â”€ Episode 9 â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+  {
+    id: 'ep09-modules',
+    number: 9,
+    title: 'Connecting Python to the Agentic AI Toolkit',
+    tagline: 'Organize your agent\'s toolkit across files.',
+    concepts: ['modules', 'import', 'from...import', 'standard library', 'organizing code', 'package structure'],
+    starterCode: `# Episode 9: Modules & Tool Imports
+
+import math
+
+# Use a function from the math module
+result = math.sqrt(16)
+print(f"Square root of 16: {result}")
+
+# Import specific function
+from math import pow
+
+result2 = pow(2, 3)
+print(f"2 to the power of 3: {result2}")
+
+# Import with alias
+import math as m
+
+result3 = m.pi
+print(f"Pi: {result3}")
+`,
+    lessonBlocks: [
+      text(`## What Is a Module?
+
+A **module** is a Python file containing code (functions, variables, etc.). You can import and use code from modules.
+
+Python comes with built-in modules (like \`math\`, \`random\`). You can also create your own or use third-party packages.`),
+
+      callout('concept', `A **module** is a file of Python code you can reuse.
+Use \`import\` to load a module and access its code.`),
+
+      text(`## Why Do Agents Need Modules?
+
+Agents are complex. You can't fit everything in one file. Modules let you:
+- Organize code into logical pieces
+- Reuse code across projects
+- Use external tools (like AI SDKs)
+- Keep code clean and maintainable
+
+In agentic systems, you might have:
+- A module for agent configuration
+- A module for tool functions
+- A module for API calls
+- A module for logging
+
+All imported and used together.`),
+
+      text(`## Basic Syntax: import
+
+\`\`\`python
+import math
+\`\`\`
+
+This loads the \`math\` module. Now you can use its functions:
+
+\`\`\`python
+import math
+
+result = math.sqrt(16)
+print(result)
+\`\`\`
+
+Output:
+\`\`\`
+4.0
+\`\`\`
+
+Notice the syntax: \`module_name.function_name()\`. The dot separates the module from its contents.`),
+
+      code(`import math
+
+# Functions from the math module
+print(math.sqrt(9))      # Square root: 3.0
+print(math.pow(2, 3))    # Power: 8.0
+print(math.pi)           # Pi constant: 3.14159...`),
+
+      text(`## from...import: Import Specific Items
+
+If you only need one function from a module, import it directly:
+
+\`\`\`python
+from math import sqrt
+
+result = sqrt(16)
+print(result)
+\`\`\`
+
+Output:
+\`\`\`
+4.0
+\`\`\`
+
+Notice: no need for \`math.\` prefix. You're importing \`sqrt\` directly, so you just call \`sqrt()\`.`),
+
+      code(`# Import multiple specific functions
+from math import sqrt, pow, pi
+
+print(sqrt(25))        # 5.0
+print(pow(2, 4))       # 16.0
+print(pi)              # 3.14159...`),
+
+      text(`## Import With Alias: Shorthand Names
+
+Long module names? Use \`as\` to create a shorter name:
+
+\`\`\`python
+import math as m
+
+result = m.sqrt(16)
+print(result)
+\`\`\`
+
+Output:
+\`\`\`
+4.0
+\`\`\`
+
+Now you can use \`m\` instead of \`math\`. Useful for long or frequently used modules.`),
+
+      text(`## Standard Library Modules
+
+Python comes with many built-in modules:
+
+- \`math\` â€” Mathematical functions (sqrt, pow, pi, etc.)
+- \`random\` â€” Random numbers
+- \`datetime\` â€” Dates and times
+- \`json\` â€” JSON parsing
+- \`os\` â€” Operating system functions
+- \`re\` â€” Regular expressions
+
+You don't install them. Just \`import\` and use them.`),
+
+      code(`import random
+
+# Random functions
+print(random.randint(1, 10))        # Random int 1-10
+print(random.choice(["a", "b", "c"]))  # Random from list`),
+
+      text(`## How External Packages Work
+
+Agentic AI SDKs (like those for OpenAI, Anthropic, etc.) are external packages. You install them with \`pip\`:
+
+\`\`\`bash
+pip install openai
+\`\`\`
+
+Then you import and use them just like standard modules:
+
+\`\`\`python
+from openai import OpenAI
+
+client = OpenAI(api_key="...")
+\`\`\`
+
+The import mechanism is identical. Whether it's a standard library module or an external SDK, the pattern is the same.`),
+
+      code(`# Example: using an AI SDK (conceptual, not runnable in browser)
+# First: pip install openai
+#
+# Then in your code:
+# from openai import OpenAI
+#
+# client = OpenAI()
+# response = client.chat.completions.create(
+#     model="gpt-4o",
+#     messages=[{"role": "user", "content": "Hello"}]
+# )
+#
+# print(response.choices[0].message.content)`),
+
+      text(`In browser Python, we can't actually install external packages, but this is how you'd use them.
+The key point: the import pattern is universal.`),
+
+      text(`## Organizing Agent Code With Modules
+
+Imagine a real agent project:
+
+\`\`\`
+project/
+  â”œâ”€ main.py              # Main program
+  â”œâ”€ agent_config.py      # Agent configuration
+  â”œâ”€ tools.py             # Agent tool functions
+  â”œâ”€ prompt_builder.py    # Prompt building utilities
+  â””â”€ logging_util.py      # Logging functions
+\`\`\`
+
+In \`main.py\`, you import from the other modules:
+
+\`\`\`python
+# main.py
+from agent_config import AGENT_NAME, MODEL
+from tools import search_web, send_email
+from prompt_builder import create_system_prompt
+from logging_util import log_request
+
+agent_name = AGENT_NAME
+model = MODEL
+
+prompt = create_system_prompt(agent_name)
+log_request(f"Agent {agent_name} started")
+\`\`\`
+
+Each module contains related code. \`main.py\` imports and uses them.`),
+
+      text(`## Mental Model: Modules as Toolboxes
+
+Think of modules as toolboxes:
+
+- **Standard library** = tools that come with Python
+- **External packages** = tools you download
+- **Your modules** = tools you create
+
+When you import a module, you're opening that toolbox and taking out the tools you need. The import mechanism is the same whether it's a standard tool or a custom tool.`),
+
+      code(`# Conceptual agent project structure
+# agent_tools.py
+def validate_user_input(user_input):
+    return len(user_input) > 0
+
+def format_response(response):
+    return response.strip()
+
+# main.py
+from agent_tools import validate_user_input, format_response
+
+user_input = "  Hello  "
+if validate_user_input(user_input):
+    response = format_response(user_input)
+    print(response)
+
+# Output: Hello`),
+
+      text(`In this example, \`main.py\` imports functions from \`agent_tools.py\`. They're separate files, but organized together as a project.`),
+
+      text(`## From This Course to Real AI SDKs
+
+Throughout this course, you've learned Python fundamentals. Real agentic AI work uses the same concepts:
+
+- **Episode 1 (Variables):** Store agent config and state
+- **Episode 2 (Strings):** Build prompts and format messages
+- **Episode 3 (Conditionals):** Route requests and make decisions
+- **Episode 4-5 (Functions):** Define reusable tools
+- **Episode 6 (Loops):** Implement retry logic and workflows
+- **Episode 7 (Files):** Persist conversations and context
+- **Episode 8 (Error Handling):** Handle API failures gracefully
+- **Episode 9 (Modules):** Organize code and use AI SDKs
+
+When you use an AI SDK:
+
+\`\`\`python
+from anthropic import Anthropic
+
+client = Anthropic()
+response = client.messages.create(
+    model="claude-3-sonnet-20240229",
+    max_tokens=1024,
+    messages=[{"role": "user", "content": "Hello"}]
+)
+\`\`\`
+
+You're applying everything: variables (client, response), strings (messages), functions (create), error handling, etc.
+The fundamentals don't change. Just the scale and complexity.`),
+
+      text(`## Next Steps
+
+You've completed this course. What's next?
+
+1. **Practice:** Build small agents using what you've learned
+2. **Explore:** Try real AI SDKs (OpenAI, Anthropic, etc.)
+3. **Build:** Create a full agentic application
+4. **Learn:** Study advanced topics (async/await, classes, decorators, etc.)
+5. **Contribute:** Share your agents and code with the community
+
+The fundamentals you've mastered are the foundation. Everything else builds on these 9 episodes.`),
+    ],
+    whiteboard: {
+      type: 'import-patterns',
+      title: 'Import Patterns Summary',
+      patterns: [
+        { syntax: 'import math', usage: 'math.sqrt(16)', description: 'Import entire module' },
+        { syntax: 'from math import sqrt', usage: 'sqrt(16)', description: 'Import specific item' },
+        { syntax: 'import math as m', usage: 'm.sqrt(16)', description: 'Import with alias' },
+        { syntax: 'from openai import OpenAI', usage: 'client = OpenAI()', description: 'Import from external SDK' },
+      ],
+    },
+    challenge: {
+      instructions: `Demonstrate module imports and how they apply to AI SDKs.
+
+1. Import the \`math\` module
+2. Use \`math.sqrt()\` to calculate the square root of 25
+3. Import \`pow\` specifically from \`math\` using \`from math import pow\`
+4. Use \`pow(2, 3)\` to calculate 2^3
+5. Import \`math\` with alias using \`import math as m\`
+6. Use \`m.pi\` to get the value of pi
+7. Print all three results
+
+Expected output:
+\`\`\`
+5.0
+8
+3.14159265359
+\`\`\`
+
+This demonstrates the same import patterns you'd use with AI SDKs like OpenAI or Anthropic.`,
+      starterCode: `# Import and use different modules
+
+# 1. Import math and use sqrt
+
+# 2. Import pow from math
+
+# 3. Import math as m
+
+# 4. Print sqrt(25), pow(2, 3), and m.pi
+
+`,
+      validate: (output) => {
+        const lines = output.trim().split('\n').filter(l => l.length > 0);
+        return output.includes('5') && output.includes('8') && output.includes('3.14');
+      },
+      hint: 'Use import math, from math import pow, and import math as m. Then use each in a print statement.',
+    },
+  }

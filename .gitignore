@@ -1,0 +1,23 @@
+# Vite/React build and dev
+dist
+.vite
+node_modules
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+npm-debug.log
+npm-error.log
+yarn-debug.log
+yarn-error.log

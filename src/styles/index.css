@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base resets ─────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    @apply bg-brand-dark text-brand-text font-sans antialiased;
+  }
+
+  /* Scrollbar styling for dark theme */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-brand-panel;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-brand-surface rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-brand-accent;
+  }
+}
+
+/* ── Reusable component classes ──────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg
+           bg-brand-accent text-white font-medium text-sm
+           hover:bg-indigo-500 active:scale-95
+           transition-all duration-150 cursor-pointer
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-lg
+           text-brand-muted text-sm font-medium
+           hover:bg-brand-surface hover:text-brand-text
+           transition-all duration-150 cursor-pointer;
+  }
+
+  .panel {
+    @apply bg-brand-panel border border-brand-surface rounded-xl;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-brand-surface
+           text-xs font-semibold uppercase tracking-widest text-brand-muted;
+  }
+
+  .tag {
+    @apply inline-block px-2 py-0.5 rounded text-xs font-medium
+           bg-brand-surface text-brand-highlight;
+  }
+
+  /* CodeMirror container override */
+  .cm-editor {
+    height: 100% !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.875rem !important;
+  }
+}
